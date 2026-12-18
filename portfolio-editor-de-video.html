@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Thiago Vidal · Editor de Vídeo</title>
+<meta name="claude:search" content="Portfólio pessoal de Thiago Vidal, editor de vídeo iniciante. A página tem galeria de trabalhos, ferramentas, um processo de edição em forma de linha do tempo com cursor rosa que se move ao passar o mouse e contato. A abertura é um painel laranja com a foto à esquerda. O resto é em tons quentes de bege e laranja com um cursor rosa, parecido com a interface de programas como Premiere Pro e DaVinci Resolve.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3ece6;--surface:#fbf7f3;--ink:#201a16;--muted:#6a5d54;--line:#dccfc4;--head:#d6336c;--c1:#f59f00;--c2:#f76707;--c3:#e8590c;--c4:#c2410c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1410;--surface:#261d17;--ink:#f6efe9;--muted:#b9a99c;--line:#3e3128;--head:#ff6b9a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1410;--surface:#261d17;--ink:#f6efe9;--muted:#b9a99c;--line:#3e3128;--head:#ff6b9a;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--head);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;font-weight:500}
+nav ul{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.2rem;text-decoration:none}
+/* hero */
+.hero{padding:clamp(2rem,6vw,4.5rem) 0 clamp(2.5rem,6vw,4rem)}
+h1{font-size:clamp(2.6rem,7.5vw,5.6rem);font-weight:800;letter-spacing:-.035em;max-width:14ch}
+.lead{max-width:52ch;color:var(--muted);font-size:1.2rem;margin:1.5rem 0 0}
+.intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(1.5rem,4vw,3rem);align-items:center;background:#d9480f;color:#fff;border-radius:8px;padding:clamp(1.25rem,4vw,2.5rem);position:relative;overflow:hidden}
+.intro::before{content:"";position:absolute;left:-10%;top:5%;width:60%;aspect-ratio:1;background:radial-gradient(circle,rgba(255,196,128,.7),transparent 65%);pointer-events:none}
+.me{position:relative;aspect-ratio:4/5;border-radius:6px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;color:#fff;text-align:center;padding:1rem;font-weight:500;overflow:hidden}
+.me img{width:100%;height:100%;object-fit:cover;display:block}
+.intro .hi{margin:0;color:rgba(255,255,255,.88);font-size:1.1rem}
+.intro h1{font-size:clamp(2.2rem,5vw,3.8rem);margin:.2rem 0 0;max-width:none}
+.intro .lead{color:rgba(255,255,255,.94);margin:1rem 0 0}
+.skills{display:flex;gap:.9rem;flex-wrap:wrap;margin:1.5rem 0 0;padding:0;list-style:none}
+.skills li{display:flex;flex-direction:column;align-items:center;gap:.35rem;font-size:.78rem;color:#fff}
+.skills b{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 1.1rem "Bricolage Grotesque",sans-serif}
+@media (max-width:720px){.intro{grid-template-columns:1fr}.me{aspect-ratio:1/1;max-width:240px}}
+/* sections */
+section{padding:clamp(2.5rem,6vw,4.5rem) 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.025em;margin-bottom:2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.75rem 1.5rem}
+.work{display:block;text-decoration:none}
+.thumb{aspect-ratio:16/9;border-radius:4px;position:relative;overflow:hidden;display:grid;place-items:center}
+.thumb::after{content:"";width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.9);clip-path:none;position:absolute;opacity:0;transition:opacity .2s}
+.thumb::before{content:"";position:absolute;z-index:1;border-left:14px solid #161c2b;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px;opacity:0;transition:opacity .2s}
+.work:hover .thumb::after,.work:hover .thumb::before,.work:focus-visible .thumb::after,.work:focus-visible .thumb::before{opacity:1}
+.dur{position:absolute;right:.5rem;bottom:.5rem;background:rgba(0,0,0,.75);color:#fff;font-size:.8rem;padding:.05rem .4rem;border-radius:2px}
+.work h3{font-size:1.25rem;margin-top:.8rem;letter-spacing:-.01em}
+.work p{margin:.2rem 0 0;color:var(--muted);font-size:.97rem}
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
+.tools h3{font-size:1.1rem;margin-bottom:.5rem}
+.tools ul{margin:0;padding:0;list-style:none;color:var(--muted)}
+.tools li{padding:.3rem 0;border-bottom:1px solid var(--line)}
+/* process */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0}
+.steps li{padding:1.1rem 1rem 0 0;border-top:4px solid var(--c1)}
+.steps li:nth-child(2){border-color:var(--c2)}.steps li:nth-child(3){border-color:var(--c3)}.steps li:nth-child(4){border-color:var(--c4)}.steps li:nth-child(5){border-color:var(--head)}
+.steps b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem}
+.steps span{color:var(--muted);font-size:.97rem}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:2.5rem;align-items:start}
+.photo{aspect-ratio:4/5;background:linear-gradient(160deg,var(--c1),var(--c2));border-radius:4px;display:grid;place-items:center;color:#fff;text-align:center;padding:1rem;font-weight:500}
+.about p{margin:0 0 1rem;max-width:60ch}
+.cta{display:inline-block;background:var(--ink);color:var(--bg);padding:.85rem 1.5rem;border-radius:4px;font-weight:600;text-decoration:none}
+.cta:hover{background:var(--head);color:#fff}
+.links{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.5rem}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
+@media (max-width:720px){nav ul{gap:1rem;font-size:.95rem}.about{grid-template-columns:1fr}.photo{aspect-ratio:16/10}}
+.scrub{position:relative;padding-top:1.8rem;cursor:ew-resize;touch-action:pan-y;user-select:none}
+.steps{grid-template-columns:repeat(5,1fr)}
+.steps li{opacity:.5;transition:opacity .2s;border-top-width:3px}
+.steps li.on{opacity:1}
+.ph{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--head);pointer-events:none}
+.ph::before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top:10px solid var(--head)}
+.ph i{position:absolute;top:-1px;left:12px;font:600 .8rem/1 "Instrument Sans",sans-serif;font-style:normal;color:var(--head);font-variant-numeric:tabular-nums}
+@media (max-width:720px){.steps{grid-template-columns:1fr}.steps li{opacity:1;padding-bottom:1rem}.ph{display:none}.scrub{cursor:auto;padding-top:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="#topo">Thiago Vidal</a>
+<ul><li><a href="#trabalhos">Trabalhos</a></li><li><a href="#ferramentas">Ferramentas</a></li><li><a href="#processo">Processo</a></li><li><a href="#contato">Contato</a></li></ul></nav>
+
+<header class="hero" id="topo">
+<div class="intro">
+<div class="me">Sua foto aqui</div>
+<div>
+<p class="hi">Olá, eu sou</p>
+<h1>Thiago Vidal</h1>
+<p class="lead">Editor de vídeo em início de carreira. Transformo gravações em vídeos que prendem, com cortes, ritmo, cor, áudio e legendas para YouTube, Reels e TikTok.</p>
+<ul class="skills" aria-label="Programas que uso">
+<li><b style="background:#2a160a">Pr</b>Premiere</li>
+<li><b style="background:#2a160a">Ae</b>After Effects</li>
+<li><b style="background:#2a160a">Dv</b>DaVinci</li>
+<li><b style="background:#2a160a">Cc</b>CapCut</li>
+</ul>
+</div>
+</div>
+</header>
+
+<section id="trabalhos">
+<h2>Trabalhos</h2>
+<div class="grid">
+<a class="work" href="#contato"><div class="thumb" style="background:linear-gradient(135deg,#f76707,#ffa94d)"><span class="dur">0:45</span></div><h3>Reels de receita</h3><p>Corte rápido, legendas e áudio sincronizado.</p></a>
+<a class="work" href="#contato"><div class="thumb" style="background:linear-gradient(135deg,#c2255c,#f76707)"><span class="dur">8:12</span></div><h3>Diário de viagem em vídeo</h3><p>Narrativa, correção de cor e trilha sonora.</p></a>
+<a class="work" href="#contato"><div class="thumb" style="background:linear-gradient(135deg,#e8590c,#f59f00)"><span class="dur">1:30</span></div><h3>Vídeo institucional</h3><p>Entrevistas, imagens de apoio e identidade visual.</p></a>
+<a class="work" href="#contato"><div class="thumb" style="background:linear-gradient(135deg,#862e0a,#fd7e14)"><span class="dur">0:30</span></div><h3>Anúncio para redes sociais</h3><p>Formato vertical com gancho nos 3 primeiros segundos.</p></a>
+<a class="work" href="#contato"><div class="thumb" style="background:linear-gradient(135deg,#3b2a1e,#f08c00)"><span class="dur">3:20</span></div><h3>Videoclipe / edição de jogos</h3><p>Edição no ritmo da música, efeitos e transições.</p></a>
+<a class="work" href="#contato"><div class="thumb" style="background:linear-gradient(135deg,#c2255c,#e8590c)"><span class="dur">0:15</span></div><h3>Animação gráfica e abertura animada</h3><p>Títulos animados e letreiros na parte de baixo da tela.</p></a>
+</div>
+</section>
+
+<section id="ferramentas">
+<h2>Ferramentas e habilidades</h2>
+<div class="tools">
+<div><h3>Programas</h3><ul><li>Adobe Premiere Pro</li><li>DaVinci Resolve</li><li>After Effects</li><li>CapCut</li></ul></div>
+<div><h3>Edição</h3><ul><li>Cortes e ritmo</li><li>Legendas e títulos</li><li>Transições e efeitos</li><li>Formatos vertical e horizontal</li></ul></div>
+<div><h3>Cor e som</h3><ul><li>Correção de cor</li><li>Limpeza de ruído</li><li>Mixagem de voz e trilha</li><li>Exportação para cada plataforma</li></ul></div>
+</div>
+</section>
+
+<section id="processo">
+<h2>Como eu edito</h2>
+<div class="scrub" id="scrub"><div class="ph" id="ph"><i id="tc">00:00</i></div>
+<ol class="steps">
+<li><b>Alinhamento</b><span>Entendo o objetivo, o público e o prazo.</span></li>
+<li><b>Decupagem</b><span>Organizo e seleciono os melhores takes.</span></li>
+<li><b>Montagem</b><span>Faço o primeiro corte e acerto o ritmo.</span></li>
+<li><b>Cor e áudio</b><span>Ajusto imagem, voz, trilha e legendas.</span></li>
+<li><b>Entrega</b><span>Exporto e reviso quantas vezes for preciso.</span></li>
+</ol>
+</div>
+</section>
+
+<section id="contato">
+<h2>Vamos trabalhar juntos?</h2>
+<p style="max-width:50ch;color:var(--muted);margin:0 0 1.5rem">Me envie uma mensagem com o que você precisa e o prazo. Respondo em até 24 horas.</p>
+<a class="cta" href="mailto:seuemail@exemplo.com">Enviar e-mail</a>
+<div class="links"><a href="https://www.linkedin.com/">LinkedIn</a><a href="https://www.instagram.com/">Instagram</a><a href="https://www.youtube.com/">YouTube</a><a href="https://github.com/">GitHub</a></div>
+</section>
+<footer>© 2026 Thiago Vidal. Editor de vídeo.</footer>
+</div>
+
+<script>
+(function(){
+var box=document.getElementById('scrub'),ph=document.getElementById('ph'),tc=document.getElementById('tc'),items=[].slice.call(box.querySelectorAll('li'));
+var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches,drag=false;
+function set(p){p=Math.max(0,Math.min(1,p));var w=box.clientWidth;ph.style.left=Math.min(p*w,w-2)+'px';var s=Math.round(p*45);tc.textContent='00:'+(s<10?'0':'')+s;var i=Math.min(items.length-1,Math.floor(p*items.length));items.forEach(function(el,k){el.classList.toggle('on',k===i)})}
+function at(e){var r=box.getBoundingClientRect();set((e.clientX-r.left)/r.width)}
+box.addEventListener('pointerdown',function(e){drag=true;box.setPointerCapture(e.pointerId);at(e)});
+box.addEventListener('pointermove',function(e){if(drag||e.pointerType==='mouse')at(e)});
+box.addEventListener('pointerup',function(){drag=false});
+set(0);
+if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(en,o){if(en[0].isIntersecting){o.disconnect();var st=null;(function f(ts){if(drag)return;if(!st)st=ts;var p=(ts-st)/2500;set(p);if(p<1)requestAnimationFrame(f)})(performance.now())}},{threshold:.5}).observe(box)}
+})();
+</script>
+</body>
+</html>
